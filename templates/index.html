@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaaniSet — Python Voice-First Care, Civic &amp; Kirana Receipt Engine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="shell">
+    <header class="top-card">
+      <div>
+        <div class="pill-row">
+          <span class="pill">BUILD FOR BHARAT • ROUND 2</span>
+          <span class="pill soft">PYTHON + VOICE-FIRST</span>
+        </div>
+        <h1>VaaniSet</h1>
+        <p class="lead">One spoken assistant for Indian households &amp; local merchants: book clinic slots or check lab reports, handle civic/utility tickets, and confirm kirana/medicine orders with spoken read-back receipts.</p>
+      </div>
+      <div class="key-box">
+        <span id="key-status-badge" class="key-badge">Cloud NLU: key not set</span>
+        <button id="key-check-btn" class="btn-outline" type="button">Check Key Status</button>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="group">
+        <span class="label">Speaker Profile:</span>
+        <button class="role-btn active" data-role="caregiver" type="button">Caregiver / Household Lead</button>
+        <button class="role-btn" data-role="older_adult" type="button">Senior / Elder (Amma, 66)</button>
+      </div>
+      <div class="group">
+        <label for="lang-select" class="label">Language Mix:</label>
+        <select id="lang-select" class="select">
+          <option value="Hinglish / Tenglish / English">Hinglish / Tenglish / English</option>
+          <option value="Hindi / Hinglish">Hindi / Hinglish</option>
+          <option value="Telugu / Tenglish">Telugu / Tenglish</option>
+        </select>
+      </div>
+    </section>
+
+    <main class="grid">
+      <section class="card voice-panel">
+        <div class="panel-top">
+          <span class="panel-title">Voice Loop State</span>
+          <span id="voice-state-badge" class="state-badge idle">IDLE</span>
+        </div>
+
+        <div class="mic-area">
+          <button id="mic-trigger" class="mic-circle" type="button">
+            <span class="mic-glyph">🎙️</span>
+            <span id="mic-text" class="mic-caption">Tap to Speak</span>
+          </button>
+          <p class="hint">Speak in Hinglish, Tenglish, or English—or test one-tap voice samples below.</p>
+        </div>
+
+        <div class="input-bar">
+          <input
+            id="voice-input"
+            type="text"
+            class="input"
+            placeholder='Speak or type: "Mummy ke BP checkup ke liye kal subah slot dekho"'
+          />
+          <button id="voice-submit" class="btn-primary" type="button">Run Voice Turn</button>
+        </div>
+
+        <div class="samples">
+          <span class="samples-label">Try Multi-Theme Voice Prompts:</span>
+          <div class="chip-row">
+            <button class="chip-btn" data-prompt="Mummy ke BP checkup ke liye kal subah slot dekho" type="button">Healthcare: BP Slot</button>
+            <button class="chip-btn" data-prompt="Amma blood report ready unda repu doctor ki vellali" type="button">Healthcare: Lab Report</button>
+            <button class="chip-btn" data-prompt="Bijli bill complaint status aur meter slot check karo" type="button">Civic: Electricity Bill</button>
+            <button class="chip-btn" data-prompt="Lakshmi kirana ration order confirm karo 1860" type="button">Livelihoods: Kirana Order</button>
+            <button class="chip-btn" data-prompt="traffic noise muffled slot" type="button">Noise Fallback Test</button>
+          </div>
+        </div>
+
+        <div id="confirm-card" class="confirm-card hidden">
+          <p id="confirm-prompt" class="confirm-prompt"></p>
+          <div class="confirm-btns">
+            <button id="confirm-yes" class="btn-primary" type="button">Confirm &amp; Issue Receipt</button>
+            <button id="confirm-no" class="btn-outline" type="button">Cancel</button>
+          </div>
+        </div>
+
+        <div id="recovery-chips" class="chip-row hidden"></div>
+
+        <div class="spoken-box">
+          <div class="spoken-head">
+            <span id="theme-tag" class="theme-tag">Theme: Ready</span>
+            <button id="speak-again-btn" class="btn-mini" type="button">🔊 Read Aloud</button>
+          </div>
+          <p id="spoken-reply" class="spoken-reply">Namaste! Speak a request across healthcare, civic services, or local kirana/medicine orders—powered by Python &amp; voice confirmation.</p>
+          <p id="intent-meta" class="meta">Intent: idle • Language: Hinglish / Tenglish / English</p>
+        </div>
+      </section>
+
+      <aside class="card receipt-panel">
+        <h2>Spoken Receipt Ledger</h2>
+        <p class="sub">Every completed voice check or confirmed action generates an auditable receipt for family &amp; local merchants.</p>
+        <div id="receipt-list" class="receipt-list"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
