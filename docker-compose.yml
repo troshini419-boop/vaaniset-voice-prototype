@@ -1,0 +1,14 @@
+services:
+  vaaniset:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vaaniset-python-prototype
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - FLASK_ENV=production
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-key_not_set}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-key_not_set}
+    restart: unless-stopped
