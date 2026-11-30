@@ -408,47 +408,6 @@ Successfully confirmed interactions generate structured receipts that users can 
 
 ---
 
-## 🚀 QUICK START
-
-### Prerequisites
-- Python 3.12+
-- Git
-- Modern web browser
-- Docker (optional)
-
-### 1. Clone Repository
-
-```bash
-git clone YOUR_REPOSITORY_URL
-cd VaaniSet
-```
-
-### 2. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Run Application
-
-```bash
-python app.py
-```
-
-### 4. Open in Browser
-
-```text
-http://localhost:3000
-```
-
-### Docker Deployment
-
-```bash
-docker compose up --build
-```
-
----
-
 ## 🏆 WHY VAANISET?
 
 | Innovation | Impact |
